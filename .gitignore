@@ -1,0 +1,5 @@
+.env
+partitioned_parquet_files
+processed_categories
+selected_keys
+specs_files

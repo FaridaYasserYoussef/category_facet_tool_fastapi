@@ -9,9 +9,9 @@ async def process_category(category_id, selected_keys, websocket_manager):
     if category_id in websocket_manager.general_state:
         await websocket_manager.broadcast_general_update({"state_message": f"Category {category_id} is already being processed", "category_id": category_id})
         return
-    if category_exists(category_id):
-        await websocket_manager.broadcast_general_update({"state_message": f"Category Found", "progress": 100, "filename": f"standard_{str(category_id)}.jsonl", "success_reason": "category_found", "category_id": category_id})
-        return [], 0, 0
+    # if category_exists(category_id):
+    #     await websocket_manager.broadcast_general_update({"state_message": f"Category Found", "progress": 100, "filename": f"standard_{str(category_id)}.jsonl", "success_reason": "category_found", "category_id": category_id})
+    #     return [], 0, 0
     websocket_manager.general_state[category_id] = {"state_message": f"Fetching category {category_id}", "progress": 0, "category_id": category_id}
     await websocket_manager.broadcast_general_update(websocket_manager.general_state[category_id])
     base_dir = Path(__file__).resolve().parent

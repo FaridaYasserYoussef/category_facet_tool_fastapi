@@ -24,7 +24,7 @@ async def get_category_editing_keys(cat_id, total_skus):
 
     with open(existing_category_path, "r", encoding="utf-8") as f_existing:
         for line in f_existing:
-            picked_keys = list(json.loads(line).keys())
+            picked_keys = list(json.loads(line)["metadata"].keys())
             break
 
     df_summary_new = build_spec_summary_dataframe(specs_new)

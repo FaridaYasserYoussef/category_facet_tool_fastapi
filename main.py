@@ -70,22 +70,23 @@ def get_all_categories(request: Request):
 
 @app.post("/get_category_keys")
 async def get_category_keys(request: Request):
-    # try:
+    try:
         all_keys, selected_keys  = await get_category_keys_con(request, job_manager)
         return {"detail": "success", "all_keys": all_keys, "selected_keys": selected_keys}
-    # except Exception as e:
-    #     logger.error(str(e))
-    #     return {"detail": "fail", "message": str(e)}
+    except Exception as e:
+        logger.error(str(e))
+        return {"detail": "fail", "message": str(e)}
 
 
 @app.post("/fetch_keys_for_category_editing")
 async def fetch_keys_for_category_editing(request: Request):
-    # try:
+    try:
         all_keys, selected_keys, picked_keys = await get_category_editing_keys_con(request)
+        print(picked_keys)
         return {"detail": "success", "all_keys": all_keys, "selected_keys": selected_keys, "picked_keys": picked_keys}
-    # except Exception as e:
-    #     logger.error(str(e))
-    #     return {"detail": "fail", "message": str(e)}
+    except Exception as e:
+        logger.error(str(e))
+        return {"detail": "fail", "message": str(e)}
 
 @app.post("/clean_key_values")
 async def get_clean_key_values(request: Request):
